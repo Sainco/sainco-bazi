@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sainco å«å­å½çï½çæ¸å½å±ï¼èµ°å°æ¹å</title>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+TC:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1108;
+    --ink-soft: #3d2e1a;
+    --ink-muted: #7a6248;
+    --paper: #faf6ef;
+    --paper-warm: #f4ede0;
+    --paper-deep: #e8dcc8;
+    --gold: #b8882a;
+    --gold-light: #d4a843;
+    --gold-pale: #f0dfa8;
+    --terracotta: #c4704a;
+    --sage: #7a8c6e;
+    --accent-line: rgba(184,136,42,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Serif TC', serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ââ Texture overlay ââ */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ââ NAV ââ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250,246,239,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--accent-line);
+  }
+
+  .nav-logo {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 13px;
+    background: var(--gold);
+    color: var(--paper);
+    border: none;
+    padding: 9px 22px;
+    border-radius: 2px;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* ââ HERO ââ */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 64px 80px 72px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: var(--terracotta);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--terracotta);
+  }
+
+  .hero-title {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(42px, 5vw, 72px);
+    line-height: 1.25;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.9;
+    max-width: 420px;
+    margin-bottom: 48px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px;
+    background: var(--gold);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 2px;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.25s, transform 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 14px 32px;
+    border-radius: 2px;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--gold-pale);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid var(--accent-line);
+  }
+
+  .stat-item { text-align: left; }
+
+  .stat-num {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 32px;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+    display: block;
+  }
+
+  /* Hero right â decorative bagua/element panel */
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper-warm);
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 80% at 60% 40%, rgba(184,136,42,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(196,112,74,0.06) 0%, transparent 60%);
+  }
+
+  .hero-deco {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .bagua-ring {
+    width: 320px;
+    height: 320px;
+    position: relative;
+    margin: 0 auto 32px;
+  }
+
+  .bagua-ring svg {
+    width: 100%;
+    height: 100%;
+    animation: slowSpin 60s linear infinite;
+  }
+
+  @keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .pillar-cards {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .pillar-card {
+    width: 56px;
+    background: var(--paper);
+    border: 1px solid var(--accent-line);
+    border-radius: 4px;
+    padding: 10px 0;
+    text-align: center;
+  }
+
+  .pillar-stem {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 22px;
+    color: var(--gold);
+    display: block;
+  }
+
+  .pillar-branch {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 22px;
+    color: var(--ink-soft);
+    display: block;
+  }
+
+  .pillar-label {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 9px;
+    color: var(--ink-muted);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* ââ SECTION COMMON ââ */
+  section { position: relative; z-index: 1; }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 48px;
+  }
+
+  .section-tag {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--terracotta);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--terracotta);
+  }
+
+  .section-title {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(30px, 3.5vw, 46px);
+    color: var(--ink);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--ink-muted);
+    line-height: 1.9;
+    max-width: 560px;
+    margin-bottom: 64px;
+  }
+
+  /* ââ WHY SECTION ââ */
+  .why-section { background: var(--paper-warm); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--accent-line);
+    border: 1px solid var(--accent-line);
+  }
+
+  .why-card {
+    background: var(--paper-warm);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-card::before {
+    content: attr(data-num);
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 80px;
+    color: rgba(184,136,42,0.07);
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    line-height: 1;
+  }
+
+  .why-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .why-card h3 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .why-card p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-muted);
+    line-height: 1.85;
+  }
+
+  /* ââ SERVICES ââ */
+  .services-section { background: var(--paper); }
+
+  .services-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .service-group-title {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--ink-muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .service-group-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--accent-line);
+  }
+
+  .service-card {
+    border: 1px solid var(--paper-deep);
+    border-radius: 4px;
+    padding: 32px;
+    background: var(--paper);
+    margin-bottom: 16px;
+    position: relative;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+
+  .service-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 24px rgba(184,136,42,0.08);
+  }
+
+  .service-badge {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 10px;
+    background: var(--gold-pale);
+    color: var(--gold);
+    padding: 4px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  .service-type {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 11px;
+    color: var(--terracotta);
+    letter-spacing: 0.15em;
+    margin-bottom: 10px;
+  }
+
+  .service-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .service-includes {
+    list-style: none;
+    margin-bottom: 24px;
+  }
+
+  .service-includes li {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    padding: 5px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .service-includes li::before {
+    content: 'â';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  .service-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--paper-deep);
+  }
+
+  .service-price {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 28px;
+    color: var(--gold);
+  }
+
+  .service-price span {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 300;
+  }
+
+  .service-duration {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ââ PROCESS ââ */
+  .process-section { background: var(--paper-deep); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold), transparent);
+    opacity: 0.4;
+  }
+
+  .process-step {
+    padding: 0 24px;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-num {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--accent-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 20px;
+    color: var(--gold);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-muted);
+    line-height: 1.8;
+  }
+
+  /* ââ TESTIMONIALS ââ */
+  .testimonials-section { background: var(--paper-warm); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .testimonial-card {
+    background: var(--paper);
+    border: 1px solid var(--paper-deep);
+    border-radius: 4px;
+    padding: 32px 28px;
+    position: relative;
+  }
+
+  .testimonial-card::before {
+    content: 'ã';
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 64px;
+    color: rgba(184,136,42,0.12);
+    position: absolute;
+    top: 8px;
+    left: 20px;
+    line-height: 1;
+  }
+
+  .testimonial-tag {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--terracotta);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .testimonial-text {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+
+  .testimonial-author {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 12px;
+    color: var(--ink-muted);
+    border-top: 1px solid var(--paper-deep);
+    padding-top: 16px;
+  }
+
+  /* ââ BOOKING SECTION ââ */
+  .booking-section { background: var(--ink); overflow: hidden; position: relative; }
+
+  .booking-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(184,136,42,0.12) 0%, transparent 60%);
+  }
+
+  .booking-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .booking-left .section-tag {
+    color: var(--gold-light);
+  }
+
+  .booking-left .section-tag::before {
+    background: var(--gold-light);
+  }
+
+  .booking-left .section-title {
+    color: #f0e8d6;
+    margin-bottom: 20px;
+  }
+
+  .booking-left p {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(240,232,214,0.6);
+    line-height: 1.9;
+    margin-bottom: 32px;
+  }
+
+  .booking-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .booking-info-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    color: rgba(240,232,214,0.75);
+    font-weight: 300;
+  }
+
+  .info-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,136,42,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .booking-right {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(184,136,42,0.2);
+    border-radius: 4px;
+    padding: 48px 40px;
+  }
+
+  .booking-right h3 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: #f0e8d6;
+    margin-bottom: 8px;
+  }
+
+  .booking-right > p {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 13px;
+    color: rgba(240,232,214,0.5);
+    margin-bottom: 32px;
+    line-height: 1.7;
+  }
+
+  .booking-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .booking-option {
+    border: 1px solid rgba(184,136,42,0.25);
+    border-radius: 3px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .booking-option:hover {
+    border-color: var(--gold);
+    background: rgba(184,136,42,0.06);
+  }
+
+  .booking-option.selected {
+    border-color: var(--gold);
+    background: rgba(184,136,42,0.1);
+  }
+
+  .bo-left .bo-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #f0e8d6;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .bo-left .bo-type {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 11px;
+    color: rgba(240,232,214,0.45);
+    letter-spacing: 0.1em;
+  }
+
+  .bo-price {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 22px;
+    color: var(--gold-light);
+  }
+
+  .btn-book {
+    width: 100%;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px;
+    background: var(--gold);
+    color: #fff;
+    border: none;
+    padding: 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    transition: background 0.2s;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+  }
+
+  .btn-book:hover { background: var(--gold-light); }
+
+  .booking-note {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 11px;
+    color: rgba(240,232,214,0.35);
+    text-align: center;
+    margin-top: 14px;
+    line-height: 1.7;
+  }
+
+  /* ââ GUARANTEE ââ */
+  .guarantee-section { background: var(--paper); }
+
+  .guarantee-box {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 64px;
+    border: 1px solid var(--accent-line);
+    border-radius: 4px;
+    position: relative;
+  }
+
+  .guarantee-box::before {
+    content: 'ä¿';
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 160px;
+    color: rgba(184,136,42,0.05);
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .guarantee-box h2 {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 32px;
+    color: var(--ink);
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .guarantee-box p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink-muted);
+    line-height: 1.9;
+    position: relative;
+    margin-bottom: 32px;
+  }
+
+  /* ââ FAQ ââ */
+  .faq-section { background: var(--paper-warm); }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--accent-line);
+    padding: 24px 0;
+  }
+
+  .faq-q {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .faq-a {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-muted);
+    line-height: 1.85;
+  }
+
+  .faq-a a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* ââ FOOTER ââ */
+  footer {
+    background: var(--ink);
+    padding: 56px 48px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-logo {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 28px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(240,232,214,0.4);
+    margin-bottom: 32px;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    list-style: none;
+    margin-bottom: 32px;
+  }
+
+  .footer-links a {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 12px;
+    color: rgba(240,232,214,0.45);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 11px;
+    color: rgba(240,232,214,0.25);
+    letter-spacing: 0.05em;
+  }
+
+  /* ââ Divider ornament ââ */
+  .ornament {
+    text-align: center;
+    margin: -20px 0 48px;
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 20px;
+    color: var(--gold);
+    opacity: 0.5;
+    letter-spacing: 0.5em;
+  }
+
+  /* ââ RESPONSIVE ââ */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 120px 32px 64px; }
+
+    .section-inner { padding: 72px 24px; }
+
+    .why-grid { grid-template-columns: 1fr; gap: 0; }
+    .services-layout { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .process-steps::before { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .booking-inner { grid-template-columns: 1fr; gap: 48px; padding: 72px 24px; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .guarantee-box { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Sainco å«å­å½ç</div>
+  <ul class="nav-links">
+    <li><a href="#services">è«®è©¢æå</a></li>
+    <li><a href="#process">æµç¨</a></li>
+    <li><a href="#about">éæ¼èå¸«</a></li>
+    <li><a href="#faq">å¸¸è¦åé¡</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">ç«å³é ç´</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">å«å­å½çï½ä¸æ´¾èåå¯¦æ°è«å½</div>
+    <h1 class="hero-title">
+      å½ç¤è£¡èè<br>
+      ä½ äººçç<span>ç­æ¡</span>
+    </h1>
+    <p class="hero-subtitle">
+      èåå­å¹³ãæ°£å¢æ´¾èåæ¥­å¯¦åï¼ä¸æ¯ç®å½ï¼æ¯å¹«ä½ æå½å±çæ¸æ¥ï¼èµ°å°æ¹åãæ¯ä¸æ¬¡è«å½é½æ¯ä¸æ¬¡å®æ´çäººçç­ç¥å°è«ã
+    </p>
+    <div class="hero-buttons">
+      <a href="#booking" class="btn-primary">é ç´å½ç¤åæ</a>
+      <a href="#services" class="btn-secondary">äºè§£æåå§å®¹</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">ä¸æ´¾</span>
+        <span class="stat-label">èåè«å½é«ç³»</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">å¯¦æ°</span>
+        <span class="stat-label">åæ¥­æç¨å°å</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">AI</span>
+        <span class="stat-label">è¼å©æ·±åº¦è§£æ</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-deco">
+      <div class="bagua-ring">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="150" cy="150" r="130" fill="none" stroke="rgba(184,136,42,0.15)" stroke-width="1"/>
+          <circle cx="150" cy="150" r="100" fill="none" stroke="rgba(184,136,42,0.1)" stroke-width="1"/>
+          <circle cx="150" cy="150" r="60" fill="none" stroke="rgba(184,136,42,0.2)" stroke-width="1"/>
+          <!-- Bagua trigrams arranged in circle -->
+          <g fill="rgba(184,136,42,0.6)" font-family="Ma Shan Zheng" font-size="16">
+            <text x="142" y="22" text-anchor="middle">â°</text>
+            <text x="220" y="55" text-anchor="middle">â´</text>
+            <text x="255" y="155" text-anchor="middle">âµ</text>
+            <text x="220" y="255" text-anchor="middle">â·</text>
+            <text x="142" y="288" text-anchor="middle">â³</text>
+            <text x="60" y="255" text-anchor="middle">â¶</text>
+            <text x="28" y="155" text-anchor="middle">â²</text>
+            <text x="60" y="55" text-anchor="middle">â±</text>
+          </g>
+          <!-- Center yin-yang simplified -->
+          <circle cx="150" cy="150" r="30" fill="none" stroke="rgba(184,136,42,0.3)" stroke-width="1.5"/>
+          <text x="150" y="158" text-anchor="middle" font-family="Ma Shan Zheng" font-size="22" fill="rgba(184,136,42,0.7)">å½</text>
+          <!-- Decorative dots -->
+          <circle cx="150" cy="22" r="3" fill="rgba(184,136,42,0.4)"/>
+          <circle cx="150" cy="278" r="3" fill="rgba(184,136,42,0.4)"/>
+          <circle cx="22" cy="150" r="3" fill="rgba(184,136,42,0.4)"/>
+          <circle cx="278" cy="150" r="3" fill="rgba(184,136,42,0.4)"/>
+        </svg>
+      </div>
+      <div class="pillar-cards">
+        <div class="pillar-card">
+          <span class="pillar-stem">ç²</span>
+          <span class="pillar-branch">å­</span>
+          <span class="pillar-label">å¹´æ±</span>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-stem">ä¸</span>
+          <span class="pillar-branch">å¯</span>
+          <span class="pillar-label">ææ±</span>
+        </div>
+        <div class="pillar-card" style="border-color: rgba(184,136,42,0.5); background: rgba(184,136,42,0.04);">
+          <span class="pillar-stem" style="color: var(--terracotta);">åº</span>
+          <span class="pillar-branch">å</span>
+          <span class="pillar-label">æ¥æ±</span>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-stem">å£¬</span>
+          <span class="pillar-branch">æ</span>
+          <span class="pillar-label">ææ±</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why-section">
+  <div class="section-inner">
+    <div class="section-tag">çºä»éº¼é¸æSainco</div>
+    <h2 class="section-title">è«å½ï¼ä¸æ¯å«ä½ èªå½</h2>
+    <p class="section-desc">å«å­ä¸æ¯å®¿å½è«ãçæ¸å½å±çµæ§ï¼æè½ååºæé©åèªå·±çé¸æã</p>
+    <div class="why-grid">
+      <div class="why-card" data-num="ä¸">
+        <span class="why-icon">âï¸</span>
+        <h3>ä¸æ´¾èåï¼è½å°æç¨</h3>
+        <p>å­å¹³çµæ§æ´¾ãæ°£å¢æ´¾ãåæ¥­å¯¦åæ´¾ä¸èæ´åï¼åæä¸åçå¨è¡èªï¼ç´æ¥è½åæè·æ¶¯ãè²¡åãäººéçå·é«ç­ç¥ã</p>
+      </div>
+      <div class="why-card" data-num="äº">
+        <span class="why-icon">ð¤</span>
+        <h3>å°è«å¼æ·±åº¦è«å½</h3>
+        <p>ä¸æ¯çµ¦ä½ ä¸ä»½å ±åå°±çµæãéé Google Meet ä¸å°ä¸å³æå°è«ï¼ä½ çåé¡å¨ç¾å ´å¾å°åæï¼å½å±ç´°ç¯ç¶å ´éæ¸ã</p>
+      </div>
+      <div class="why-card" data-num="ä¸">
+        <span class="why-icon">ð¬</span>
+        <h3>AI è¼å©ï¼ç²¾æºæ·±å¥</h3>
+        <p>çµå Claude AI é²è¡æ·±åº¦åæè¼å©ï¼å½å±è¨ç®å´è¬¹ä¾ç¯ä»¤å®æ±ï¼ä¸ä»¥ç´è¦ºä»£æ¿è«æã</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-inner">
+    <div class="section-tag">æåé ç®èæ¶è²»</div>
+    <h2 class="section-title">é¸ä¸åæé©åä½ çæ¹å¼</h2>
+    <p class="section-desc">è¦è¨å°è«æç½è©±æå­çï¼ä¾éæ±é¸æã</p>
+
+    <div class="services-layout">
+      <!-- è¦è¨å°è« -->
+      <div>
+        <div class="service-group-title">è¦è¨å°è«ï¼Google Meetï¼</div>
+
+        <div class="service-card">
+          <div class="service-badge">æåæ­¡è¿</div>
+          <div class="service-type">å®æ´å½ç¤åæ</div>
+          <div class="service-name">å½å±å¨ç¤è§£æ</div>
+          <p class="service-desc">å¾å½å±çµæ§ãèº«å¼·èº«å¼±ãåç¨ç¥ï¼å°å¤§éæµå¹´èè·æ¥­ç­ç¥ï¼å®æ´èµ°ä¸éä¹æ­¥åææ¡æ¶ï¼çµ¦ä½ ä¸ä»½å®æ´çäººçè¼ªå»ã</p>
+          <ul class="service-includes">
+            <li>å½å±çµæ§å®æ´åæ</li>
+            <li>å¤§éèµ°å¢èç¶åæµå¹´</li>
+            <li>è·æ¶¯æ¹åèè²¡éé«è³ª</li>
+            <li>ç¾å ´åç­ï¼å³æäºå</li>
+          </ul>
+          <div class="service-footer">
+            <div class="service-price">NT$3,600 <span>/ 1â1.5å°æ</span></div>
+            <div class="service-duration">Google Meet è¦è¨</div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-type">æµå¹´æµæåæ</div>
+          <div class="service-name">æµå¹´éå¢è§£æ</div>
+          <p class="service-desc">èç¦ç¶åå¹´ä»½çéå¢èµ°åï¼æµæåå¶åä½ï¼æ­éä½ çå¯¦éçæ³çµ¦åºè¡åå»ºè­°ã</p>
+          <ul class="service-includes">
+            <li>ç¶å¹´æµå¹´å¤§éäº¤çåæ</li>
+            <li>æä»½éå¢èµ·ä¼</li>
+            <li>éè¦æéç¯é»æç¤º</li>
+            <li>ç¾å ´åç­</li>
+          </ul>
+          <div class="service-footer">
+            <div class="service-price">NT$1,200 <span>/ 1â1.5å°æ</span></div>
+            <div class="service-duration">Google Meet è¦è¨</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- æå­ç -->
+      <div>
+        <div class="service-group-title">ç½è©±æå­çï¼Email å ±åï¼</div>
+
+        <div class="service-card">
+          <div class="service-type">å®æ´å½ç¤åæ</div>
+          <div class="service-name">æå­çå½ç¤å ±å</div>
+          <p class="service-desc">ä»¥ç½è©±ææ°å¯«çæ·±åº¦å½ç¤åæå ±åï¼ä¸ç¨èè¡èªï¼çå®å°±è½æèªå·±çå½å±æ ¼å±èæ¹åã</p>
+          <ul class="service-includes">
+            <li>å®æ´å½å±åææå­å ±å</li>
+            <li>åç¨ç¥èå»ºè­°æ¹å</li>
+            <li>ç½è©±æ°å¯«ï¼ç¡è¡èªéç¤</li>
+            <li>7æ¥å§äº¤ä»å ±å</li>
+          </ul>
+          <div class="service-footer">
+            <div class="service-price">NT$1,200 <span>/ Email å ±å</span></div>
+            <div class="service-duration">æå­ç</div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-type">æµå¹´æµæåæ</div>
+          <div class="service-name">æå­çæµå¹´å ±å</div>
+          <p class="service-desc">ç¶å¹´éå¢èµ°åçè©³ç´°æå­åæï¼æä»½éé»æç¤ºï¼å¹«ä½ æåè¦åè¡åç¯å¥ã</p>
+          <ul class="service-includes">
+            <li>æµå¹´éå¢è©³ç´°åæ</li>
+            <li>æä»½åå¶éé»</li>
+            <li>ç½è©±æ°å¯«</li>
+            <li>7æ¥å§äº¤ä»å ±å</li>
+          </ul>
+          <div class="service-footer">
+            <div class="service-price">NT$600 <span>/ Email å ±å</span></div>
+            <div class="service-duration">æå­ç</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px; padding: 16px 20px; background: var(--paper-warm); border-radius: 4px; border-left: 3px solid var(--gold);">
+          <p style="font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--ink-muted); line-height: 1.8;">
+            ð³ ä»æ¬¾æ¹å¼ï¼LINE Pay / éè¡è½å¸³<br>
+            $»æ¬¾å¾å¡«å¯«åºçè³æè¡¨å®ï¼ç¢ºèªæ¶æ¬¾å¾å®ææéã
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <div class="section-inner">
+    <div class="section-tag">é ç´æµç¨</div>
+    <h2 class="section-title">åæ­¥é©ï¼å¾é ç´å°æ¶å°ç­æ¡</h2>
+    <p class="section-desc">æµç¨æ¸æ¥ï¼ä¸è®ä½ æ¸ä¸èé ­ç·ã</p>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">ä¸</div>
+        <div class="step-title">é¸ææå</div>
+        <p class="step-desc">é¸æè¦è¨å°è«ææå­çï¼ç¢ºèªä½ æ³è§£ç­çåé¡æ¹åã</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">äº</div>
+        <div class="step-title">ç·ä¸ä»æ¬¾</div>
+        <p class="step-desc">LINE Pay æéè¡è½å¸³ï¼ä»æ¬¾å¾å¡«å¯«åºçè³æèåé¡èæ¯ã</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">ä¸</div>
+        <div class="step-title">ç¢ºèªæé</div>
+        <p class="step-desc">è¦è¨å°è«éé Calendly é¸æææ®µï¼æå­çç¢ºèªå¾é²å¥æç¨ã</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">å</div>
+        <div class="step-title">éå§è«å½</div>
+        <p class="step-desc">è¦è¨ï¼Google Meet å³æå°è«ãæå­çï¼7æ¥å§ Email ééã</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-inner">
+    <div class="section-tag">å®¢æ¶åé¥</div>
+    <h2 class="section-title">ä»åçå½å±ï¼æ¾å°äºåºå£</h2>
+    <p class="section-desc">éè£¡æ¯ä¸äºçå¯¦çè«å½å¾åäº«ã</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-tag">è·æ¶¯è½æ</div>
+        <p class="testimonial-text">æ¬ä¾ä»¥çºèªå·±ä¸é©ååµæ¥­ï¼è«å½å¾æç¼ç¾æ¯æéé»ä¸å°ï¼ä¸æ¯å½æ ¼åé¡ãç­å°èå¸«èªªçæéé»ççéå§åï¼ç¾å¨é å¤äºã</p>
+        <div class="testimonial-author">M å°å§ï½36æ­²ï½èªç±å·¥ä½è</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-tag">è²¡éåæ</div>
+        <p class="testimonial-text">åæè³çåé¡ï¼èå¸«ç´æ¥èªªæè²¡ä¾è²¡å»çæ ¼ï¼å®ä¸ä½åè²¡ãå¾ä¾ççé©è­äºãéç¨®èªªæ³æ¯ç®å½å¸«èªªãä»å¹´è²¡éä¸é¯ãæç¨å¤äºã</p>
+        <div class="testimonial-author">C åçï½41æ­²ï½æ¥­åä¸»ç®¡</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-tag">ææå©å§»</div>
+        <p class="testimonial-text">æµå¹´åæå¾æºï¼èªªä»å¹´æææè®åï¼çµæççå¨èªªçé£åæéå°å°çäººãéé»æ¯èå¸«è§£éäºçºä»éº¼ï¼ä¸åªæ¯èªªçµæã</p>
+        <div class="testimonial-author">L å°å§ï½29æ­²ï½è¨­è¨å¸«</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section" id="booking">
+  <div class="booking-inner">
+    <div class="booking-left">
+      <div class="section-tag">ç«å³é ç´</div>
+      <h2 class="section-title">ä½ å¿è£¡é£ååé¡ï¼å½ç¤è£¡æç­æ¡</h2>
+      <p>é¸å¥½æåé ç®ãå®æä»æ¬¾ï¼å°±è½éé Calendly é¸æä½ æ¹ä¾¿çæéï¼ä¸éè¦ä¾åè©¢åã</p>
+      <div class="booking-info">
+        <div class="booking-info-item">
+          <div class="info-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="rgba(184,136,42,0.8)" stroke-width="1.5">
+              <rect x="2" y="3" width="12" height="11" rx="1.5"/>
+              <path d="M2 7h12M5 2v2M11 2v2"/>
+            </svg>
+          </div>
+          Calendly ç·ä¸é¸æææ®µï¼èªåç¢ºèª
+        </div>
+        <div class="booking-info-item">
+          <div class="info-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="rgba(184,136,42,0.8)" stroke-width="1.5">
+              <rect x="2" y="4" width="12" height="8" rx="1.5"/>
+              <path d="M2 8h12M5 4V2M11 4V2"/>
+            </svg>
+          </div>
+          LINE Pay / éè¡è½å¸³ä»æ¬¾
+        </div>
+        <div class="booking-info-item">
+          <div class="info-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="rgba(184,136,42,0.8)" stroke-width="1.5">
+              <path d="M2 3h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H5l-4 3V4a1 1 0 0 1 1-1z"/>
+            </svg>
+          </div>
+          Google Meet è¦è¨ï¼1â1.5 å°ææ·±åº¦å°è«
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-right">
+      <h3>é¸ææåé ç®</h3>
+      <p>é¸å¥½å¾é»æé ç´ï¼åå¾ Calendly é¸æææ®µ</p>
+
+      <div class="booking-options">
+        <div class="booking-option selected" onclick="selectOption(this)">
+          <div class="bo-left">
+            <span class="bo-name">å½å±å¨ç¤è§£æï¼è¦è¨ï¼</span>
+            <span class="bo-type">GOOGLE MEET Â· 1â1.5å°æ</span>
+          </div>
+          <span class="bo-price">3,600</span>
+        </div>
+        <div class="booking-option" onclick="selectOption(this)">
+          <div class="bo-left">
+            <span class="bo-name">æµå¹´éå¢è§£æï¼è¦è¨ï¼</span>
+            <span class="bo-type">GOOGLE MEET Â· 1â1.5å°æ</span>
+          </div>
+          <span class="bo-price">1,200</span>
+        </div>
+        <div class="booking-option" onclick="selectOption(this)">
+          <div class="bo-left">
+            <span class="bo-name">æå­çå½ç¤å ±å</span>
+            <span class="bo-type">EMAIL å ±å Â· 7æ¥å§äº¤ä»</span>
+          </div>
+          <span class="bo-price">1,200</span>
+        </div>
+        <div class="booking-option" onclick="selectOption(this)">
+          <div class="bo-left">
+            <span class="bo-name">æå­çæµå¹´å ±å</span>
+            <span class="bo-type">EMAIL å ±å Â· 7æ¥å§äº¤ä»</span>
+          </div>
+          <span class="bo-price">600</span>
+        </div>
+      </div>
+
+      <!-- æ¿ææä½ ç Calendly é£çµ -->
+      <a href="https://calendly.com/your-link" target="_blank" class="btn-book">
+        åå¾é¸æææ®µ â
+      </a>
+      <p class="booking-note">
+        é»æå¾åå¾ Calendly é ç´é é¢ï¼é¸å¥½ææ®µå¾ææ¶å°ç¢ºèªä¿¡ã<br>
+        ä»æ¬¾æ¹å¼å¨ç¢ºèªä¿¡ä¸­èªªæãå¦æçåæ­¡è¿ LINE è¯ç¹«ã
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee-section">
+  <div class="section-inner">
+    <div class="guarantee-box">
+      <div class="section-tag" style="justify-content: center; margin-bottom: 20px;">æåä¿è­</div>
+      <h2>è«å½ä¸æºï¼å¨é¡éè²»</h2>
+      <p>æ¯ä¸ä»½å½ç¤æé½èªççï¼æ¯ä¸æ¬¡å°è«æé½ç¡åçµ¦åºææç¨çæ¹åãå¦æä½ è¦ºå¾åæå®å¨æ²æåæå°ä½ ççæ³ï¼ä¸éè¦è§£éï¼ç´æ¥åè¨´æï¼å¨é¡éè²»ã</p>
+      <p style="font-size: 14px; color: var(--ink-muted); font-style: italic; margin-bottom: 0;">å çºæå°èªå·±çåææä¿¡å¿ï¼æä»¥é¢¨éªç±æä¾æ¿æã</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-inner">
+    <div class="section-tag">å¸¸è¦åé¡</div>
+    <h2 class="section-title">ä½ å¯è½æ³åçäº</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-q">å¾ä¾æ²ç®éå½ï¼å¯ä»¥åï¼</div>
+        <p class="faq-a">å®å¨æ²åé¡ãä½ ä¸éè¦æä»»ä½å«å­è¡èªï¼åªè¦æä¾åºçå¹´ææ¥æï¼é¡æèªªæ¸æ¥ä½ å¨æçåé¡å°±å¥½ã</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">ä¸æ¬¡å°è«å¯ä»¥åå¹¾ååé¡ï¼</div>
+        <p class="faq-a">è¦è¨å°è«æ¯éæ¾å¼çï¼å®æ´å½ç¤ææµå¹´çæ¡æ¶å§ï¼ä½ æ³åçåé¡é½å¯ä»¥å¨ç¾å ´æåºãæå­çèç¦å¨ä¸åä¸»é¡ï¼èªªæ¸æ¥åé¡èæ¯ï¼åæå°±è¶ç²¾æºã</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">åªç¥éè¾²æçæ¥å¯ä»¥åï¼</div>
+        <p class="faq-a">å¯ä»¥ï¼è«åè¨´æè¾²ææ¥æï¼æææç®æåæãå¦æä¸ç¢ºå®æè¾°ï¼è«åè¨´æå¤§æ¦çæéç¯åï¼ææèªªæä¸ç¢ºå®æè¾°å°å½ç¤çå½±é¿ã</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">è¦è¨å°è«ç¨ä»éº¼å·¥å·ï¼</div>
+        <p class="faq-a">ä½¿ç¨ Google Meetï¼ä¸éè¦å®è£ä»»ä½è»é«ï¼ç¨ææ©æé»è¦ççè¦½å¨å°±å¯ä»¥ç´æ¥å å¥ãé ç´ç¢ºèªå¾ææå¨ç¢ºèªä¿¡ä¸­éä¸ Meet é£çµã</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">ä»æ¬¾æ¹å¼æåªäºï¼</div>
+        <p class="faq-a">ç®åæ¯æ´ LINE Pay èéè¡è½å¸³ãé ç´ç¢ºèªå¾ï¼ç¢ºèªä¿¡ä¸­æèªªæä»æ¬¾å¸³èãç¢ºèªæ¶æ¬¾å¾è¦è¨ææ®µå³å®æä¿çã</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">æå­çå ±åè¦ç­å¤ä¹ï¼</div>
+        <p class="faq-a">ç¢ºèªå¹çè³æèåé¡å¾ï¼7 åæ¥æå¤©å§ä»¥ Email ééãå¦ææéæ¥è¿«éæ±è«äºåèªªæï¼ææè¦æç¨çæ³åç¥æ¯å¦å¯æåã</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Sainco å«å­å½ç</span>
+  <p class="footer-tagline">ä¸æ´¾èå Â· å¯¦æ°è«å½ Â· èµ°å°æ¹å</p>
+  <ul class="footer-links">
+    <li><a href="#services">æåå§å®¹</a></li>
+    <li><a href="#process">é ç´æµç¨</a></li>
+    <li><a href="#faq">å¸¸è¦åé¡</a></li>
+    <li><a href="https://t.me/SaincoStock_bot">Telegram Bot</a></li>
+  </ul>
+  <p class="footer-copy">Â© 2026 Sainco å«å­å½çï½ä¿çä¸åæ¬å©</p>
+</footer>
+
+<script>
+function selectOption(el) {
+  document.querySelectorAll('.booking-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+</script>
+</body>
+</html>
