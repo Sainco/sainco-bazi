@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sainco å«å­å½çï½çæ¸å½å±ï¼èµ°å°æ¹å</title>
+<meta name="description" content="Sanco 八字命理｜陳品良融合子平、氣勢派與商業實務，陪你看清事業、財運與感情的重要決定。Google Meet 視訊論命與白話文字報告，NT$600 起。">
+<link rel="canonical" href="https://sanco-bazi.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Sanco 八字命理｜看清命局，走對方向">
+<meta property="og:description" content="用八字看節奏，用風險管理做決定。事業、財運與感情決策諮詢，NT$600 起。">
+<meta property="og:url" content="https://sanco-bazi.netlify.app/">
+<title>Sanco 八字命理｜看清命局，走對方向</title>
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+TC:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -32,7 +39,7 @@
     overflow-x: hidden;
   }
 
-  /* ââ Texture overlay ââ */
+  /* ── Texture overlay ── */
   body::before {
     content: '';
     position: fixed;
@@ -43,7 +50,7 @@
     z-index: 0;
   }
 
-  /* ââ NAV ââ */
+  /* ── NAV ── */
   nav {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -98,7 +105,7 @@
 
   .nav-cta:hover { background: var(--gold-light); }
 
-  /* ââ HERO ââ */
+  /* ── HERO ── */
   .hero {
     min-height: 100vh;
     display: grid;
@@ -228,7 +235,7 @@
     display: block;
   }
 
-  /* Hero right â decorative bagua/element panel */
+  /* Hero right — decorative bagua/element panel */
   .hero-right {
     position: relative;
     display: flex;
@@ -309,7 +316,7 @@
     margin-top: 4px;
   }
 
-  /* ââ SECTION COMMON ââ */
+  /* ── SECTION COMMON ── */
   section { position: relative; z-index: 1; }
 
   .section-inner {
@@ -354,7 +361,7 @@
     margin-bottom: 64px;
   }
 
-  /* ââ WHY SECTION ââ */
+  /* ── WHY SECTION ── */
   .why-section { background: var(--paper-warm); }
 
   .why-grid {
@@ -404,7 +411,7 @@
     line-height: 1.85;
   }
 
-  /* ââ SERVICES ââ */
+  /* ── SERVICES ── */
   .services-section { background: var(--paper); }
 
   .services-layout {
@@ -500,7 +507,7 @@
   }
 
   .service-includes li::before {
-    content: 'â';
+    content: '—';
     position: absolute;
     left: 0;
     color: var(--gold);
@@ -535,7 +542,7 @@
     letter-spacing: 0.05em;
   }
 
-  /* ââ PROCESS ââ */
+  /* ── PROCESS ── */
   .process-section { background: var(--paper-deep); }
 
   .process-steps {
@@ -594,7 +601,7 @@
     line-height: 1.8;
   }
 
-  /* ââ TESTIMONIALS ââ */
+  /* ── TESTIMONIALS ── */
   .testimonials-section { background: var(--paper-warm); }
 
   .testimonials-grid {
@@ -612,7 +619,7 @@
   }
 
   .testimonial-card::before {
-    content: 'ã';
+    content: '「';
     font-family: 'Ma Shan Zheng', cursive;
     font-size: 64px;
     color: rgba(184,136,42,0.12);
@@ -647,7 +654,7 @@
     padding-top: 16px;
   }
 
-  /* ââ BOOKING SECTION ââ */
+  /* ── BOOKING SECTION ── */
   .booking-section { background: var(--ink); overflow: hidden; position: relative; }
 
   .booking-section::before {
@@ -819,7 +826,7 @@
     line-height: 1.7;
   }
 
-  /* ââ GUARANTEE ââ */
+  /* ── GUARANTEE ── */
   .guarantee-section { background: var(--paper); }
 
   .guarantee-box {
@@ -833,7 +840,7 @@
   }
 
   .guarantee-box::before {
-    content: 'ä¿';
+    content: '保';
     font-family: 'Ma Shan Zheng', cursive;
     font-size: 160px;
     color: rgba(184,136,42,0.05);
@@ -862,7 +869,7 @@
     margin-bottom: 32px;
   }
 
-  /* ââ FAQ ââ */
+  /* ── FAQ ── */
   .faq-section { background: var(--paper-warm); }
 
   .faq-grid {
@@ -896,7 +903,7 @@
     text-decoration: none;
   }
 
-  /* ââ FOOTER ââ */
+  /* ── FOOTER ── */
   footer {
     background: var(--ink);
     padding: 56px 48px;
@@ -947,7 +954,7 @@
     letter-spacing: 0.05em;
   }
 
-  /* ââ Divider ornament ââ */
+  /* ── Divider ornament ── */
   .ornament {
     text-align: center;
     margin: -20px 0 48px;
@@ -958,7 +965,69 @@
     letter-spacing: 0.5em;
   }
 
-  /* ââ RESPONSIVE ââ */
+  section[id] { scroll-margin-top: 92px; }
+
+  .hero-trust {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.8;
+    margin-top: 18px;
+  }
+
+  .service-cta {
+    display: inline-block;
+    margin-top: 20px;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 13px;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+  }
+
+  .service-cta:hover { color: var(--terracotta); }
+
+  .about-section { background: var(--paper-warm); }
+  .about-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .about-card {
+    border: 1px solid var(--accent-line);
+    border-radius: 4px;
+    padding: 48px 32px;
+    text-align: center;
+    background: var(--paper);
+  }
+  .about-mark {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 72px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 16px;
+  }
+  .about-name { font-size: 20px; font-weight: 500; margin-bottom: 8px; }
+  .about-role {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.8;
+  }
+  .about-copy p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.95;
+    margin-bottom: 18px;
+  }
+
+  .booking-section::before { pointer-events: none; }
+  .booking-right { position: relative; z-index: 1; }
+  .bo-price { white-space: nowrap; margin-left: 16px; }
+
+  /* ── RESPONSIVE ── */
   @media (max-width: 900px) {
     nav { padding: 16px 24px; }
     .nav-links { display: none; }
@@ -977,6 +1046,9 @@
     .booking-inner { grid-template-columns: 1fr; gap: 48px; padding: 72px 24px; }
     .faq-grid { grid-template-columns: 1fr; }
     .guarantee-box { padding: 40px 24px; }
+    .about-layout { grid-template-columns: 1fr; gap: 32px; }
+    .booking-right { padding: 36px 24px; }
+    .footer-links { flex-wrap: wrap; gap: 18px 24px; }
   }
 </style>
 </head>
@@ -984,43 +1056,44 @@
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">Sainco å«å­å½ç</div>
+  <div class="nav-logo">Sanco 八字命理</div>
   <ul class="nav-links">
-    <li><a href="#services">è«®è©¢æå</a></li>
-    <li><a href="#process">æµç¨</a></li>
-    <li><a href="#about">éæ¼èå¸«</a></li>
-    <li><a href="#faq">å¸¸è¦åé¡</a></li>
+    <li><a href="#services">諮詢服務</a></li>
+    <li><a href="#process">流程</a></li>
+    <li><a href="#about">關於老師</a></li>
+    <li><a href="#faq">常見問題</a></li>
   </ul>
-  <a href="#booking" class="nav-cta">ç«å³é ç´</a>
+  <a href="#booking" class="nav-cta">立即預約</a>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-left">
-    <div class="hero-tag">å«å­å½çï½ä¸æ´¾èåå¯¦æ°è«å½</div>
+    <div class="hero-tag">八字命理｜三派融合實戰論命</div>
     <h1 class="hero-title">
-      å½ç¤è£¡èè<br>
-      ä½ äººçç<span>ç­æ¡</span>
+      命盤裡藏著<br>
+      你人生的<span>答案</span>
     </h1>
     <p class="hero-subtitle">
-      èåå­å¹³ãæ°£å¢æ´¾èåæ¥­å¯¦åï¼ä¸æ¯ç®å½ï¼æ¯å¹«ä½ æå½å±çæ¸æ¥ï¼èµ°å°æ¹åãæ¯ä¸æ¬¡è«å½é½æ¯ä¸æ¬¡å®æ´çäººçç­ç¥å°è«ã
+      融合子平、氣勢派與商業實務，陪你看清事業、財運與感情的重要決定。不是叫你認命，而是找出適合你的時機與下一步。
     </p>
     <div class="hero-buttons">
-      <a href="#booking" class="btn-primary">é ç´å½ç¤åæ</a>
-      <a href="#services" class="btn-secondary">äºè§£æåå§å®¹</a>
+      <a href="#booking" class="btn-primary">預約命盤分析</a>
+      <a href="#services" class="btn-secondary">了解服務內容</a>
     </div>
+    <p class="hero-trust">Google Meet 一對一對談｜白話文字報告｜NT$600 起</p>
     <div class="hero-stats">
       <div class="stat-item">
-        <span class="stat-num">ä¸æ´¾</span>
-        <span class="stat-label">èåè«å½é«ç³»</span>
+        <span class="stat-num">三派</span>
+        <span class="stat-label">融合論命體系</span>
       </div>
       <div class="stat-item">
-        <span class="stat-num">å¯¦æ°</span>
-        <span class="stat-label">åæ¥­æç¨å°å</span>
+        <span class="stat-num">實戰</span>
+        <span class="stat-label">商業應用導向</span>
       </div>
       <div class="stat-item">
         <span class="stat-num">AI</span>
-        <span class="stat-label">è¼å©æ·±åº¦è§£æ</span>
+        <span class="stat-label">輔助深度解析</span>
       </div>
     </div>
   </div>
@@ -1033,18 +1106,18 @@
           <circle cx="150" cy="150" r="60" fill="none" stroke="rgba(184,136,42,0.2)" stroke-width="1"/>
           <!-- Bagua trigrams arranged in circle -->
           <g fill="rgba(184,136,42,0.6)" font-family="Ma Shan Zheng" font-size="16">
-            <text x="142" y="22" text-anchor="middle">â°</text>
-            <text x="220" y="55" text-anchor="middle">â´</text>
-            <text x="255" y="155" text-anchor="middle">âµ</text>
-            <text x="220" y="255" text-anchor="middle">â·</text>
-            <text x="142" y="288" text-anchor="middle">â³</text>
-            <text x="60" y="255" text-anchor="middle">â¶</text>
-            <text x="28" y="155" text-anchor="middle">â²</text>
-            <text x="60" y="55" text-anchor="middle">â±</text>
+            <text x="142" y="22" text-anchor="middle">☰</text>
+            <text x="220" y="55" text-anchor="middle">☴</text>
+            <text x="255" y="155" text-anchor="middle">☵</text>
+            <text x="220" y="255" text-anchor="middle">☷</text>
+            <text x="142" y="288" text-anchor="middle">☳</text>
+            <text x="60" y="255" text-anchor="middle">☶</text>
+            <text x="28" y="155" text-anchor="middle">☲</text>
+            <text x="60" y="55" text-anchor="middle">☱</text>
           </g>
           <!-- Center yin-yang simplified -->
           <circle cx="150" cy="150" r="30" fill="none" stroke="rgba(184,136,42,0.3)" stroke-width="1.5"/>
-          <text x="150" y="158" text-anchor="middle" font-family="Ma Shan Zheng" font-size="22" fill="rgba(184,136,42,0.7)">å½</text>
+          <text x="150" y="158" text-anchor="middle" font-family="Ma Shan Zheng" font-size="22" fill="rgba(184,136,42,0.7)">命</text>
           <!-- Decorative dots -->
           <circle cx="150" cy="22" r="3" fill="rgba(184,136,42,0.4)"/>
           <circle cx="150" cy="278" r="3" fill="rgba(184,136,42,0.4)"/>
@@ -1054,24 +1127,24 @@
       </div>
       <div class="pillar-cards">
         <div class="pillar-card">
-          <span class="pillar-stem">ç²</span>
-          <span class="pillar-branch">å­</span>
-          <span class="pillar-label">å¹´æ±</span>
+          <span class="pillar-stem">甲</span>
+          <span class="pillar-branch">子</span>
+          <span class="pillar-label">年柱</span>
         </div>
         <div class="pillar-card">
-          <span class="pillar-stem">ä¸</span>
-          <span class="pillar-branch">å¯</span>
-          <span class="pillar-label">ææ±</span>
+          <span class="pillar-stem">丁</span>
+          <span class="pillar-branch">卯</span>
+          <span class="pillar-label">月柱</span>
         </div>
         <div class="pillar-card" style="border-color: rgba(184,136,42,0.5); background: rgba(184,136,42,0.04);">
-          <span class="pillar-stem" style="color: var(--terracotta);">åº</span>
-          <span class="pillar-branch">å</span>
-          <span class="pillar-label">æ¥æ±</span>
+          <span class="pillar-stem" style="color: var(--terracotta);">庚</span>
+          <span class="pillar-branch">午</span>
+          <span class="pillar-label">日柱</span>
         </div>
         <div class="pillar-card">
-          <span class="pillar-stem">å£¬</span>
-          <span class="pillar-branch">æ</span>
-          <span class="pillar-label">ææ±</span>
+          <span class="pillar-stem">壬</span>
+          <span class="pillar-branch">戌</span>
+          <span class="pillar-label">時柱</span>
         </div>
       </div>
     </div>
@@ -1081,24 +1154,24 @@
 <!-- WHY -->
 <section class="why-section">
   <div class="section-inner">
-    <div class="section-tag">çºä»éº¼é¸æSainco</div>
-    <h2 class="section-title">è«å½ï¼ä¸æ¯å«ä½ èªå½</h2>
-    <p class="section-desc">å«å­ä¸æ¯å®¿å½è«ãçæ¸å½å±çµæ§ï¼æè½ååºæé©åèªå·±çé¸æã</p>
+    <div class="section-tag">為什麼選擇Sanco</div>
+    <h2 class="section-title">論命，不是叫你認命</h2>
+    <p class="section-desc">八字不是宿命論。看清命局結構，才能做出最適合自己的選擇。</p>
     <div class="why-grid">
-      <div class="why-card" data-num="ä¸">
-        <span class="why-icon">âï¸</span>
-        <h3>ä¸æ´¾èåï¼è½å°æç¨</h3>
-        <p>å­å¹³çµæ§æ´¾ãæ°£å¢æ´¾ãåæ¥­å¯¦åæ´¾ä¸èæ´åï¼åæä¸åçå¨è¡èªï¼ç´æ¥è½åæè·æ¶¯ãè²¡åãäººéçå·é«ç­ç¥ã</p>
+      <div class="why-card" data-num="一">
+        <span class="why-icon">⚖️</span>
+        <h3>三派融合，落地應用</h3>
+        <p>子平結構派、氣勢派、商業實務派三者整合，分析不停留在術語，直接轉化成職涯、財務、人際的具體策略。</p>
       </div>
-      <div class="why-card" data-num="äº">
-        <span class="why-icon">ð¤</span>
-        <h3>å°è«å¼æ·±åº¦è«å½</h3>
-        <p>ä¸æ¯çµ¦ä½ ä¸ä»½å ±åå°±çµæãéé Google Meet ä¸å°ä¸å³æå°è«ï¼ä½ çåé¡å¨ç¾å ´å¾å°åæï¼å½å±ç´°ç¯ç¶å ´éæ¸ã</p>
+      <div class="why-card" data-num="二">
+        <span class="why-icon">🤝</span>
+        <h3>對談式深度論命</h3>
+        <p>不是給你一份報告就結束。透過 Google Meet 一對一即時對談，你的問題在現場得到回應，命局細節當場釐清。</p>
       </div>
-      <div class="why-card" data-num="ä¸">
-        <span class="why-icon">ð¬</span>
-        <h3>AI è¼å©ï¼ç²¾æºæ·±å¥</h3>
-        <p>çµå Claude AI é²è¡æ·±åº¦åæè¼å©ï¼å½å±è¨ç®å´è¬¹ä¾ç¯ä»¤å®æ±ï¼ä¸ä»¥ç´è¦ºä»£æ¿è«æã</p>
+      <div class="why-card" data-num="三">
+        <span class="why-icon">🔬</span>
+        <h3>AI 輔助，精準深入</h3>
+        <p>AI 只協助整理與交叉檢查，最後判斷由我親自完成。命局計算依節令定柱，不以直覺代替論據；出生資料僅用於本次分析。</p>
       </div>
     </div>
   </div>
@@ -1107,89 +1180,93 @@
 <!-- SERVICES -->
 <section class="services-section" id="services">
   <div class="section-inner">
-    <div class="section-tag">æåé ç®èæ¶è²»</div>
-    <h2 class="section-title">é¸ä¸åæé©åä½ çæ¹å¼</h2>
-    <p class="section-desc">è¦è¨å°è«æç½è©±æå­çï¼ä¾éæ±é¸æã</p>
+    <div class="section-tag">服務項目與收費</div>
+    <h2 class="section-title">選一個最適合你的方式</h2>
+    <p class="section-desc">視訊對談或白話文字版，依需求選擇。</p>
 
     <div class="services-layout">
-      <!-- è¦è¨å°è« -->
+      <!-- 視訊對談 -->
       <div>
-        <div class="service-group-title">è¦è¨å°è«ï¼Google Meetï¼</div>
+        <div class="service-group-title">視訊對談（Google Meet）</div>
 
         <div class="service-card">
-          <div class="service-badge">æåæ­¡è¿</div>
-          <div class="service-type">å®æ´å½ç¤åæ</div>
-          <div class="service-name">å½å±å¨ç¤è§£æ</div>
-          <p class="service-desc">å¾å½å±çµæ§ãèº«å¼·èº«å¼±ãåç¨ç¥ï¼å°å¤§éæµå¹´èè·æ¥­ç­ç¥ï¼å®æ´èµ°ä¸éä¹æ­¥åææ¡æ¶ï¼çµ¦ä½ ä¸ä»½å®æ´çäººçè¼ªå»ã</p>
+          <div class="service-badge">最受歡迎</div>
+          <div class="service-type">完整命盤分析</div>
+          <div class="service-name">命局全盤解析</div>
+          <p class="service-desc">從命局結構、身強身弱、喜用神，到大運流年與職業策略，完整走一遍九步分析框架，給你一份完整的人生輪廓。</p>
           <ul class="service-includes">
-            <li>å½å±çµæ§å®æ´åæ</li>
-            <li>å¤§éèµ°å¢èç¶åæµå¹´</li>
-            <li>è·æ¶¯æ¹åèè²¡éé«è³ª</li>
-            <li>ç¾å ´åç­ï¼å³æäºå</li>
+            <li>命局結構完整分析</li>
+            <li>大運走勢與當前流年</li>
+            <li>職涯方向與財運體質</li>
+            <li>現場問答，即時互動</li>
           </ul>
           <div class="service-footer">
-            <div class="service-price">NT$3,600 <span>/ 1â1.5å°æ</span></div>
-            <div class="service-duration">Google Meet è¦è¨</div>
+            <div class="service-price">NT$3,600 <span>/ 1–1.5小時</span></div>
+            <div class="service-duration">Google Meet 視訊</div>
           </div>
+          <a class="service-cta" href="#booking" data-service="full-video">預約全盤解析 →</a>
         </div>
 
         <div class="service-card">
-          <div class="service-type">æµå¹´æµæåæ</div>
-          <div class="service-name">æµå¹´éå¢è§£æ</div>
-          <p class="service-desc">èç¦ç¶åå¹´ä»½çéå¢èµ°åï¼æµæåå¶åä½ï¼æ­éä½ çå¯¦éçæ³çµ¦åºè¡åå»ºè­°ã</p>
+          <div class="service-type">流年流月分析</div>
+          <div class="service-name">流年運勢解析</div>
+          <p class="service-desc">聚焦當前年份的運勢走向，流月吉凶分佈，搭配你的實際狀況給出行動建議。</p>
           <ul class="service-includes">
-            <li>ç¶å¹´æµå¹´å¤§éäº¤çåæ</li>
-            <li>æä»½éå¢èµ·ä¼</li>
-            <li>éè¦æéç¯é»æç¤º</li>
-            <li>ç¾å ´åç­</li>
+            <li>當年流年大運交疊分析</li>
+            <li>月份運勢起伏</li>
+            <li>重要時間節點提示</li>
+            <li>現場問答</li>
           </ul>
           <div class="service-footer">
-            <div class="service-price">NT$1,200 <span>/ 1â1.5å°æ</span></div>
-            <div class="service-duration">Google Meet è¦è¨</div>
+            <div class="service-price">NT$1,200 <span>/ 45–60分鐘</span></div>
+            <div class="service-duration">Google Meet 視訊</div>
           </div>
+          <a class="service-cta" href="#booking" data-service="annual-video">預約流年解析 →</a>
         </div>
       </div>
 
-      <!-- æå­ç -->
+      <!-- 文字版 -->
       <div>
-        <div class="service-group-title">ç½è©±æå­çï¼Email å ±åï¼</div>
+        <div class="service-group-title">白話文字版（Email 報告）</div>
 
         <div class="service-card">
-          <div class="service-type">å®æ´å½ç¤åæ</div>
-          <div class="service-name">æå­çå½ç¤å ±å</div>
-          <p class="service-desc">ä»¥ç½è©±ææ°å¯«çæ·±åº¦å½ç¤åæå ±åï¼ä¸ç¨èè¡èªï¼çå®å°±è½æèªå·±çå½å±æ ¼å±èæ¹åã</p>
+          <div class="service-type">完整命盤分析</div>
+          <div class="service-name">文字版命盤報告</div>
+          <p class="service-desc">以白話文撰寫的深度命盤分析報告，不用背術語，看完就能懂自己的命局格局與方向。</p>
           <ul class="service-includes">
-            <li>å®æ´å½å±åææå­å ±å</li>
-            <li>åç¨ç¥èå»ºè­°æ¹å</li>
-            <li>ç½è©±æ°å¯«ï¼ç¡è¡èªéç¤</li>
-            <li>7æ¥å§äº¤ä»å ±å</li>
+            <li>完整命局分析文字報告</li>
+            <li>喜用神與建議方向</li>
+            <li>白話撰寫，無術語障礙</li>
+            <li>7日內交付報告</li>
           </ul>
           <div class="service-footer">
-            <div class="service-price">NT$1,200 <span>/ Email å ±å</span></div>
-            <div class="service-duration">æå­ç</div>
+            <div class="service-price">NT$1,200 <span>/ Email 報告</span></div>
+            <div class="service-duration">文字版</div>
           </div>
+          <a class="service-cta" href="#booking" data-service="full-text">訂購文字命盤報告 →</a>
         </div>
 
         <div class="service-card">
-          <div class="service-type">æµå¹´æµæåæ</div>
-          <div class="service-name">æå­çæµå¹´å ±å</div>
-          <p class="service-desc">ç¶å¹´éå¢èµ°åçè©³ç´°æå­åæï¼æä»½éé»æç¤ºï¼å¹«ä½ æåè¦åè¡åç¯å¥ã</p>
+          <div class="service-type">流年流月分析</div>
+          <div class="service-name">文字版流年報告</div>
+          <p class="service-desc">當年運勢走向的詳細文字分析，月份重點提示，幫你提前規劃行動節奏。</p>
           <ul class="service-includes">
-            <li>æµå¹´éå¢è©³ç´°åæ</li>
-            <li>æä»½åå¶éé»</li>
-            <li>ç½è©±æ°å¯«</li>
-            <li>7æ¥å§äº¤ä»å ±å</li>
+            <li>流年運勢詳細分析</li>
+            <li>月份吉凶重點</li>
+            <li>白話撰寫</li>
+            <li>7日內交付報告</li>
           </ul>
           <div class="service-footer">
-            <div class="service-price">NT$600 <span>/ Email å ±å</span></div>
-            <div class="service-duration">æå­ç</div>
+            <div class="service-price">NT$600 <span>/ Email 報告</span></div>
+            <div class="service-duration">文字版</div>
           </div>
+          <a class="service-cta" href="#booking" data-service="annual-text">訂購文字流年報告 →</a>
         </div>
 
         <div style="margin-top: 12px; padding: 16px 20px; background: var(--paper-warm); border-radius: 4px; border-left: 3px solid var(--gold);">
           <p style="font-family: 'Noto Sans TC', sans-serif; font-size: 12px; color: var(--ink-muted); line-height: 1.8;">
-            ð³ ä»æ¬¾æ¹å¼ï¼LINE Pay / éè¡è½å¸³<br>
-            $»æ¬¾å¾å¡«å¯«åºçè³æè¡¨å®ï¼ç¢ºèªæ¶æ¬¾å¾å®ææéã
+            💳 付款方式：LINE Pay / 銀行轉帳<br>
+            先選擇服務並送出預約或訂購需求，確認後再依說明付款並填寫出生資料。
           </p>
         </div>
       </div>
@@ -1200,29 +1277,49 @@
 <!-- PROCESS -->
 <section class="process-section" id="process">
   <div class="section-inner">
-    <div class="section-tag">é ç´æµç¨</div>
-    <h2 class="section-title">åæ­¥é©ï¼å¾é ç´å°æ¶å°ç­æ¡</h2>
-    <p class="section-desc">æµç¨æ¸æ¥ï¼ä¸è®ä½ æ¸ä¸èé ­ç·ã</p>
+    <div class="section-tag">預約流程</div>
+    <h2 class="section-title">四步驟，從預約到收到答案</h2>
+    <p class="section-desc">流程清楚，不讓你摸不著頭緒。</p>
     <div class="process-steps">
       <div class="process-step">
-        <div class="step-num">ä¸</div>
-        <div class="step-title">é¸ææå</div>
-        <p class="step-desc">é¸æè¦è¨å°è«ææå­çï¼ç¢ºèªä½ æ³è§£ç­çåé¡æ¹åã</p>
+        <div class="step-num">一</div>
+        <div class="step-title">選擇服務</div>
+        <p class="step-desc">選擇視訊對談或文字版，確認你想解答的問題方向。</p>
       </div>
       <div class="process-step">
-        <div class="step-num">äº</div>
-        <div class="step-title">ç·ä¸ä»æ¬¾</div>
-        <p class="step-desc">LINE Pay æéè¡è½å¸³ï¼ä»æ¬¾å¾å¡«å¯«åºçè³æèåé¡èæ¯ã</p>
+        <div class="step-num">二</div>
+        <div class="step-title">送出需求</div>
+        <p class="step-desc">選擇視訊時段或文字版服務，留下聯絡方式與想解答的問題方向。</p>
       </div>
       <div class="process-step">
-        <div class="step-num">ä¸</div>
-        <div class="step-title">ç¢ºèªæé</div>
-        <p class="step-desc">è¦è¨å°è«éé Calendly é¸æææ®µï¼æå­çç¢ºèªå¾é²å¥æç¨ã</p>
+        <div class="step-num">三</div>
+        <div class="step-title">付款與填資料</div>
+        <p class="step-desc">收到確認後，依說明以 LINE Pay 或銀行轉帳付款，並填寫出生資料。確認收款後保留時段或進入報告排程。</p>
       </div>
       <div class="process-step">
-        <div class="step-num">å</div>
-        <div class="step-title">éå§è«å½</div>
-        <p class="step-desc">è¦è¨ï¼Google Meet å³æå°è«ãæå­çï¼7æ¥å§ Email ééã</p>
+        <div class="step-num">四</div>
+        <div class="step-title">開始論命</div>
+        <p class="step-desc">視訊：Google Meet 即時對談。文字版：7日內 Email 送達。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="section-tag">關於老師</div>
+    <h2 class="section-title">命理是工具，不是答案</h2>
+    <div class="about-layout">
+      <div class="about-card">
+        <span class="about-mark">命</span>
+        <div class="about-name">陳品良（Sanco）</div>
+        <p class="about-role">八字命理講師<br>子平派・氣勢派・商業實務派</p>
+      </div>
+      <div class="about-copy">
+        <p>我融合子平結構、氣勢派與商業實務，把命盤分析轉化成職涯、財務與人際決策的具體方向。命理最大的價值不是預測，而是幫你看清自己的格局與時機。</p>
+        <p>每一次論命都是一場對話，不說廢話，不嚇人，只給你能用的方向。AI 只協助整理與交叉檢查，最後判斷由我親自完成。</p>
+        <p>你的出生資料僅用於本次分析，不會公開，也不會提供給第三方行銷使用。如需刪除已提供的資料，可透過頁尾聯絡方式告知。</p>
       </div>
     </div>
   </div>
@@ -1231,24 +1328,24 @@
 <!-- TESTIMONIALS -->
 <section class="testimonials-section">
   <div class="section-inner">
-    <div class="section-tag">å®¢æ¶åé¥</div>
-    <h2 class="section-title">ä»åçå½å±ï¼æ¾å°äºåºå£</h2>
-    <p class="section-desc">éè£¡æ¯ä¸äºçå¯¦çè«å½å¾åäº«ã</p>
+    <div class="section-tag">客戶回饋</div>
+    <h2 class="section-title">他們的命局，找到了出口</h2>
+    <p class="section-desc">這裡是一些真實的論命後分享。</p>
     <div class="testimonials-grid">
       <div class="testimonial-card">
-        <div class="testimonial-tag">è·æ¶¯è½æ</div>
-        <p class="testimonial-text">æ¬ä¾ä»¥çºèªå·±ä¸é©ååµæ¥­ï¼è«å½å¾æç¼ç¾æ¯æéé»ä¸å°ï¼ä¸æ¯å½æ ¼åé¡ãç­å°èå¸«èªªçæéé»ççéå§åï¼ç¾å¨é å¤äºã</p>
-        <div class="testimonial-author">M å°å§ï½36æ­²ï½èªç±å·¥ä½è</div>
+        <div class="testimonial-tag">職涯轉換</div>
+        <p class="testimonial-text">本來以為自己不適合創業，論命後才發現是時間點不對，不是命格問題。等到老師說的時間點真的開始動，現在順多了。</p>
+        <div class="testimonial-author">M 小姐｜36歲｜自由工作者</div>
       </div>
       <div class="testimonial-card">
-        <div class="testimonial-tag">è²¡éåæ</div>
-        <p class="testimonial-text">åæè³çåé¡ï¼èå¸«ç´æ¥èªªæè²¡ä¾è²¡å»çæ ¼ï¼å®ä¸ä½åè²¡ãå¾ä¾ççé©è­äºãéç¨®èªªæ³æ¯ç®å½å¸«èªªãä»å¹´è²¡éä¸é¯ãæç¨å¤äºã</p>
-        <div class="testimonial-author">C åçï½41æ­²ï½æ¥­åä¸»ç®¡</div>
+        <div class="testimonial-tag">財運分析</div>
+        <p class="testimonial-text">問投資的問題，老師直接說我財來財去的格，守不住偏財。後來真的驗證了。這種說法比算命師說「今年財運不錯」有用多了。</p>
+        <div class="testimonial-author">C 先生｜41歲｜業務主管</div>
       </div>
       <div class="testimonial-card">
-        <div class="testimonial-tag">ææå©å§»</div>
-        <p class="testimonial-text">æµå¹´åæå¾æºï¼èªªä»å¹´æææè®åï¼çµæççå¨èªªçé£åæéå°å°çäººãéé»æ¯èå¸«è§£éäºçºä»éº¼ï¼ä¸åªæ¯èªªçµæã</p>
-        <div class="testimonial-author">L å°å§ï½29æ­²ï½è¨­è¨å¸«</div>
+        <div class="testimonial-tag">感情婚姻</div>
+        <p class="testimonial-text">流年分析很準，說今年感情有變動，結果真的在說的那個月遇到對的人。重點是老師解釋了為什麼，不只是說結果。</p>
+        <div class="testimonial-author">L 小姐｜29歲｜設計師</div>
       </div>
     </div>
   </div>
@@ -1258,9 +1355,9 @@
 <section class="booking-section" id="booking">
   <div class="booking-inner">
     <div class="booking-left">
-      <div class="section-tag">ç«å³é ç´</div>
-      <h2 class="section-title">ä½ å¿è£¡é£ååé¡ï¼å½ç¤è£¡æç­æ¡</h2>
-      <p>é¸å¥½æåé ç®ãå®æä»æ¬¾ï¼å°±è½éé Calendly é¸æä½ æ¹ä¾¿çæéï¼ä¸éè¦ä¾åè©¢åã</p>
+      <div class="section-tag">立即預約</div>
+      <h2 class="section-title">你心裡那個問題，命盤裡有答案</h2>
+      <p>選好服務後送出預約或訂購需求。確認時段或訂單後，再依說明付款並填寫出生資料。</p>
       <div class="booking-info">
         <div class="booking-info-item">
           <div class="info-icon">
@@ -1269,7 +1366,7 @@
               <path d="M2 7h12M5 2v2M11 2v2"/>
             </svg>
           </div>
-          Calendly ç·ä¸é¸æææ®µï¼èªåç¢ºèª
+          視訊服務線上選擇時段，文字版確認後排程
         </div>
         <div class="booking-info-item">
           <div class="info-icon">
@@ -1278,7 +1375,7 @@
               <path d="M2 8h12M5 4V2M11 4V2"/>
             </svg>
           </div>
-          LINE Pay / éè¡è½å¸³ä»æ¬¾
+          LINE Pay / 銀行轉帳付款
         </div>
         <div class="booking-info-item">
           <div class="info-icon">
@@ -1286,53 +1383,53 @@
               <path d="M2 3h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H5l-4 3V4a1 1 0 0 1 1-1z"/>
             </svg>
           </div>
-          Google Meet è¦è¨ï¼1â1.5 å°ææ·±åº¦å°è«
+          Google Meet 視訊，全盤 1–1.5 小時／流年 45–60 分鐘
         </div>
       </div>
     </div>
 
     <div class="booking-right">
-      <h3>é¸ææåé ç®</h3>
-      <p>é¸å¥½å¾é»æé ç´ï¼åå¾ Calendly é¸æææ®µ</p>
+      <h3>選擇服務項目</h3>
+      <p>選好服務後，點擊下方按鈕送出預約或訂購需求</p>
 
       <div class="booking-options">
-        <div class="booking-option selected" onclick="selectOption(this)">
+        <div class="booking-option selected" data-service="full-video" data-name="命局全盤解析（視訊）" data-price="NT$3,600" onclick="selectOption(this)">
           <div class="bo-left">
-            <span class="bo-name">å½å±å¨ç¤è§£æï¼è¦è¨ï¼</span>
-            <span class="bo-type">GOOGLE MEET Â· 1â1.5å°æ</span>
+            <span class="bo-name">命局全盤解析（視訊）</span>
+            <span class="bo-type">GOOGLE MEET · 1–1.5小時</span>
           </div>
-          <span class="bo-price">3,600</span>
+          <span class="bo-price">NT$3,600</span>
         </div>
-        <div class="booking-option" onclick="selectOption(this)">
+        <div class="booking-option" data-service="annual-video" data-name="流年運勢解析（視訊）" data-price="NT$1,200" onclick="selectOption(this)">
           <div class="bo-left">
-            <span class="bo-name">æµå¹´éå¢è§£æï¼è¦è¨ï¼</span>
-            <span class="bo-type">GOOGLE MEET Â· 1â1.5å°æ</span>
+            <span class="bo-name">流年運勢解析（視訊）</span>
+            <span class="bo-type">GOOGLE MEET · 45–60分鐘</span>
           </div>
-          <span class="bo-price">1,200</span>
+          <span class="bo-price">NT$1,200</span>
         </div>
-        <div class="booking-option" onclick="selectOption(this)">
+        <div class="booking-option" data-service="full-text" data-name="文字版命盤報告" data-price="NT$1,200" onclick="selectOption(this)">
           <div class="bo-left">
-            <span class="bo-name">æå­çå½ç¤å ±å</span>
-            <span class="bo-type">EMAIL å ±å Â· 7æ¥å§äº¤ä»</span>
+            <span class="bo-name">文字版命盤報告</span>
+            <span class="bo-type">EMAIL 報告 · 7日內交付</span>
           </div>
-          <span class="bo-price">1,200</span>
+          <span class="bo-price">NT$1,200</span>
         </div>
-        <div class="booking-option" onclick="selectOption(this)">
+        <div class="booking-option" data-service="annual-text" data-name="文字版流年報告" data-price="NT$600" onclick="selectOption(this)">
           <div class="bo-left">
-            <span class="bo-name">æå­çæµå¹´å ±å</span>
-            <span class="bo-type">EMAIL å ±å Â· 7æ¥å§äº¤ä»</span>
+            <span class="bo-name">文字版流年報告</span>
+            <span class="bo-type">EMAIL 報告 · 7日內交付</span>
           </div>
-          <span class="bo-price">600</span>
+          <span class="bo-price">NT$600</span>
         </div>
       </div>
 
-      <!-- æ¿ææä½ ç Calendly é£çµ -->
-      <a href="https://calendly.com/your-link" target="_blank" class="btn-book">
-        åå¾é¸æææ®µ â
+      <!-- TODO: 取得有效 Calendly 與 LINE 連結後，將下方 Email 預約入口換成正式預約連結。 -->
+      <a id="booking-action" href="mailto:lyricism15.4214@gmail.com?subject=%E9%A0%90%E7%B4%84%E5%85%AB%E5%AD%97%E6%9C%8D%E5%8B%99%EF%BD%9C%E5%91%BD%E5%B1%80%E5%85%A8%E7%9B%A4%E8%A7%A3%E6%9E%90%EF%BC%88%E8%A6%96%E8%A8%8A%EF%BC%89" class="btn-book">
+        預約命局全盤解析（視訊）｜NT$3,600 →
       </a>
       <p class="booking-note">
-        é»æå¾åå¾ Calendly é ç´é é¢ï¼é¸å¥½ææ®µå¾ææ¶å°ç¢ºèªä¿¡ã<br>
-        ä»æ¬¾æ¹å¼å¨ç¢ºèªä¿¡ä¸­èªªæãå¦æçåæ­¡è¿ LINE è¯ç¹«ã
+        點擊後會開啟 Email，請留下姓名、聯絡方式與希望的時段或問題方向。<br>
+        確認預約或訂單後，再依說明付款並填寫出生資料。
       </p>
     </div>
   </div>
@@ -1342,10 +1439,10 @@
 <section class="guarantee-section">
   <div class="section-inner">
     <div class="guarantee-box">
-      <div class="section-tag" style="justify-content: center; margin-bottom: 20px;">æåä¿è­</div>
-      <h2>è«å½ä¸æºï¼å¨é¡éè²»</h2>
-      <p>æ¯ä¸ä»½å½ç¤æé½èªççï¼æ¯ä¸æ¬¡å°è«æé½ç¡åçµ¦åºææç¨çæ¹åãå¦æä½ è¦ºå¾åæå®å¨æ²æåæå°ä½ ççæ³ï¼ä¸éè¦è§£éï¼ç´æ¥åè¨´æï¼å¨é¡éè²»ã</p>
-      <p style="font-size: 14px; color: var(--ink-muted); font-style: italic; margin-bottom: 0;">å çºæå°èªå·±çåææä¿¡å¿ï¼æä»¥é¢¨éªç±æä¾æ¿æã</p>
+      <div class="section-tag" style="justify-content: center; margin-bottom: 20px;">服務保證</div>
+      <h2>未回應核心問題，全額退費</h2>
+      <p>每一份命盤我都認真看，每一次對談我都盡力給出最有用的方向。如果分析完全沒有回應你提出的核心問題，請在對談結束或收到報告後 7 日內告訴我，可申請全額退費，不需要解釋。</p>
+      <p style="font-size: 14px; color: var(--ink-muted); font-style: italic; margin-bottom: 0;">因為我對自己的分析有信心，所以風險由我來承擔。</p>
     </div>
   </div>
 </section>
@@ -1353,32 +1450,40 @@
 <!-- FAQ -->
 <section class="faq-section" id="faq">
   <div class="section-inner">
-    <div class="section-tag">å¸¸è¦åé¡</div>
-    <h2 class="section-title">ä½ å¯è½æ³åçäº</h2>
+    <div class="section-tag">常見問題</div>
+    <h2 class="section-title">你可能想問的事</h2>
     <div class="faq-grid">
       <div class="faq-item">
-        <div class="faq-q">å¾ä¾æ²ç®éå½ï¼å¯ä»¥åï¼</div>
-        <p class="faq-a">å®å¨æ²åé¡ãä½ ä¸éè¦æä»»ä½å«å­è¡èªï¼åªè¦æä¾åºçå¹´ææ¥æï¼é¡æèªªæ¸æ¥ä½ å¨æçåé¡å°±å¥½ã</p>
+        <div class="faq-q">從來沒算過命，可以嗎？</div>
+        <p class="faq-a">完全沒問題。你不需要懂任何八字術語，只要提供出生年月日時，願意說清楚你在意的問題就好。</p>
       </div>
       <div class="faq-item">
-        <div class="faq-q">ä¸æ¬¡å°è«å¯ä»¥åå¹¾ååé¡ï¼</div>
-        <p class="faq-a">è¦è¨å°è«æ¯éæ¾å¼çï¼å®æ´å½ç¤ææµå¹´çæ¡æ¶å§ï¼ä½ æ³åçåé¡é½å¯ä»¥å¨ç¾å ´æåºãæå­çèç¦å¨ä¸åä¸»é¡ï¼èªªæ¸æ¥åé¡èæ¯ï¼åæå°±è¶ç²¾æºã</p>
+        <div class="faq-q">一次對談可以問幾個問題？</div>
+        <p class="faq-a">視訊對談是開放式的，完整命盤或流年的框架內，你想問的問題都可以在現場提出。文字版聚焦在一個主題，說清楚問題背景，分析就越精準。</p>
       </div>
       <div class="faq-item">
-        <div class="faq-q">åªç¥éè¾²æçæ¥å¯ä»¥åï¼</div>
-        <p class="faq-a">å¯ä»¥ï¼è«åè¨´æè¾²ææ¥æï¼æææç®æåæãå¦æä¸ç¢ºå®æè¾°ï¼è«åè¨´æå¤§æ¦çæéç¯åï¼ææèªªæä¸ç¢ºå®æè¾°å°å½ç¤çå½±é¿ã</p>
+        <div class="faq-q">只知道農曆生日可以嗎？</div>
+        <p class="faq-a">可以，請告訴我農曆日期，我會換算成國曆。如果不確定時辰，請告訴我大概的時間範圍，我會說明不確定時辰對命盤的影響。</p>
       </div>
       <div class="faq-item">
-        <div class="faq-q">è¦è¨å°è«ç¨ä»éº¼å·¥å·ï¼</div>
-        <p class="faq-a">ä½¿ç¨ Google Meetï¼ä¸éè¦å®è£ä»»ä½è»é«ï¼ç¨ææ©æé»è¦ççè¦½å¨å°±å¯ä»¥ç´æ¥å å¥ãé ç´ç¢ºèªå¾ææå¨ç¢ºèªä¿¡ä¸­éä¸ Meet é£çµã</p>
+        <div class="faq-q">視訊對談用什麼工具？</div>
+        <p class="faq-a">使用 Google Meet，不需要安裝任何軟體，用手機或電腦的瀏覽器就可以直接加入。預約確認後我會在確認信中附上 Meet 連結。</p>
       </div>
       <div class="faq-item">
-        <div class="faq-q">ä»æ¬¾æ¹å¼æåªäºï¼</div>
-        <p class="faq-a">ç®åæ¯æ´ LINE Pay èéè¡è½å¸³ãé ç´ç¢ºèªå¾ï¼ç¢ºèªä¿¡ä¸­æèªªæä»æ¬¾å¸³èãç¢ºèªæ¶æ¬¾å¾è¦è¨ææ®µå³å®æä¿çã</p>
+        <div class="faq-q">付款方式有哪些？</div>
+        <p class="faq-a">目前支援 LINE Pay 與銀行轉帳。先送出預約或訂購需求，確認時段或訂單後會提供付款說明；確認收款後，視訊時段即完成保留，文字版則進入報告排程。</p>
       </div>
       <div class="faq-item">
-        <div class="faq-q">æå­çå ±åè¦ç­å¤ä¹ï¼</div>
-        <p class="faq-a">ç¢ºèªå¹çè³æèåé¡å¾ï¼7 åæ¥æå¤©å§ä»¥ Email ééãå¦ææéæ¥è¿«éæ±è«äºåèªªæï¼ææè¦æç¨çæ³åç¥æ¯å¦å¯æåã</p>
+        <div class="faq-q">文字版報告要等多久？</div>
+        <p class="faq-a">確認出生資料與問題後，7 個日曆天內以 Email 送達。如有時間急迫需求請事先說明，我會視排程狀況告知是否可提前。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">出生資料會如何使用？</div>
+        <p class="faq-a">出生年月日時與問題背景僅用於本次分析，不會公開，也不會提供給第三方行銷使用。AI 只協助整理與交叉檢查，最後判斷由我親自完成。如需刪除已提供的資料，可透過頁尾聯絡方式告知。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">可以取消預約退費嗎？</div>
+        <p class="faq-a">視訊預約於時段前一日 23:59 前取消，可全額退費；預約當日起不受理取消退費。若對談或報告完全未回應你提出的核心問題，請於對談結束或收到報告後 7 日內提出，可申請全額退費。</p>
       </div>
     </div>
   </div>
@@ -1386,22 +1491,37 @@
 
 <!-- FOOTER -->
 <footer>
-  <span class="footer-logo">Sainco å«å­å½ç</span>
-  <p class="footer-tagline">ä¸æ´¾èå Â· å¯¦æ°è«å½ Â· èµ°å°æ¹å</p>
+  <span class="footer-logo">Sanco 八字命理</span>
+  <p class="footer-tagline">三派融合 · 實戰論命 · 走對方向</p>
   <ul class="footer-links">
-    <li><a href="#services">æåå§å®¹</a></li>
-    <li><a href="#process">é ç´æµç¨</a></li>
-    <li><a href="#faq">å¸¸è¦åé¡</a></li>
-    <li><a href="https://t.me/SaincoStock_bot">Telegram Bot</a></li>
+    <li><a href="#services">服務內容</a></li>
+    <li><a href="#process">預約流程</a></li>
+    <li><a href="#faq">常見問題</a></li>
+    <li><a href="https://www.threads.net/@sancochen" target="_blank" rel="noopener">Threads</a></li>
+    <li><a href="https://facebook.com/SancoChen" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="mailto:lyricism15.4214@gmail.com">Email 聯繫</a></li>
   </ul>
-  <p class="footer-copy">Â© 2026 Sainco å«å­å½çï½ä¿çä¸åæ¬å©</p>
+  <p class="footer-copy">© 2026 Sanco 八字命理｜保留一切權利</p>
 </footer>
 
 <script>
 function selectOption(el) {
   document.querySelectorAll('.booking-option').forEach(o => o.classList.remove('selected'));
   el.classList.add('selected');
+  const action = document.getElementById('booking-action');
+  if (!action || !el.dataset.name) return;
+  const subject = encodeURIComponent('預約八字服務｜' + el.dataset.name);
+  const body = encodeURIComponent('您好，我想預約／訂購「' + el.dataset.name + '」（' + el.dataset.price + '）。\n\n姓名：\n聯絡方式：\n希望時段（視訊服務填寫）：\n最想解答的問題方向：');
+  action.href = 'mailto:lyricism15.4214@gmail.com?subject=' + subject + '&body=' + body;
+  action.textContent = '預約／訂購 ' + el.dataset.name + '｜' + el.dataset.price + ' →';
 }
+
+document.querySelectorAll('[data-service].service-cta').forEach(link => {
+  link.addEventListener('click', () => {
+    const option = document.querySelector('.booking-option[data-service="' + link.dataset.service + '"]');
+    if (option) selectOption(option);
+  });
+});
 </script>
 </body>
 </html>
