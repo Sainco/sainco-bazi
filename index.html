@@ -1423,12 +1423,12 @@
         </div>
       </div>
 
-      <!-- TODO: 取得有效 Calendly 與 LINE 連結後，將下方 Email 預約入口換成正式預約連結。 -->
-      <a id="booking-action" href="mailto:lyricism15.4214@gmail.com?subject=%E9%A0%90%E7%B4%84%E5%85%AB%E5%AD%97%E6%9C%8D%E5%8B%99%EF%BD%9C%E5%91%BD%E5%B1%80%E5%85%A8%E7%9B%A4%E8%A7%A3%E6%9E%90%EF%BC%88%E8%A6%96%E8%A8%8A%EF%BC%89" class="btn-book">
-        預約命局全盤解析（視訊）｜NT$3,600 →
+      <!-- 視訊服務使用單一 Calendly 活動，預約時再選擇服務項目；文字版使用 Email 訂購。 -->
+      <a id="booking-action" href="https://calendly.com/saturngambit8/bazi-full" target="_blank" rel="noopener" class="btn-book">
+        前往預約 命局全盤解析（視訊）｜NT$3,600 →
       </a>
       <p class="booking-note">
-        點擊後會開啟 Email，請留下姓名、聯絡方式與希望的時段或問題方向。<br>
+        視訊服務點擊後前往 Calendly 選擇時段；文字版點擊後開啟 Email 訂購。<br>
         確認預約或訂單後，再依說明付款並填寫出生資料。如需先詢問，也可透過頁尾 LINE 聯繫。
       </p>
     </div>
@@ -1511,10 +1511,19 @@ function selectOption(el) {
   el.classList.add('selected');
   const action = document.getElementById('booking-action');
   if (!action || !el.dataset.name) return;
-  const subject = encodeURIComponent('預約八字服務｜' + el.dataset.name);
-  const body = encodeURIComponent('您好，我想預約／訂購「' + el.dataset.name + '」（' + el.dataset.price + '）。\n\n姓名：\n聯絡方式：\n希望時段（視訊服務填寫）：\n最想解答的問題方向：');
+  if (el.dataset.service === 'full-video' || el.dataset.service === 'annual-video') {
+    action.href = 'https://calendly.com/saturngambit8/bazi-full';
+    action.target = '_blank';
+    action.rel = 'noopener';
+    action.textContent = '前往預約 ' + el.dataset.name + '｜' + el.dataset.price + ' →';
+    return;
+  }
+  const subject = encodeURIComponent('訂購八字服務｜' + el.dataset.name);
+  const body = encodeURIComponent('您好，我想訂購「' + el.dataset.name + '」（' + el.dataset.price + '）。\n\n姓名：\n聯絡方式：\n最想解答的問題方向：');
+  action.removeAttribute('target');
+  action.removeAttribute('rel');
   action.href = 'mailto:lyricism15.4214@gmail.com?subject=' + subject + '&body=' + body;
-  action.textContent = '預約／訂購 ' + el.dataset.name + '｜' + el.dataset.price + ' →';
+  action.textContent = '訂購 ' + el.dataset.name + '｜' + el.dataset.price + ' →';
 }
 
 document.querySelectorAll('[data-service].service-cta').forEach(link => {
